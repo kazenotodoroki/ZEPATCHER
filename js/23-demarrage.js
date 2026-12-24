@@ -9,4 +9,5 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
 hot?.ready?hot.ready(start):start(hot?.data);
 let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;setLeft(lw>=640&&!V.noleft,true);if(lw<=1080)$('right').hidden=true;fit()}});
 if(!window.claude)dl={save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}};
+document.fonts?.ready.then(()=>{TW.clear();twc=null;if(!G&&!dlg.open&&(mode==='patch'||mode==='tie'))render()});
 connectDb();if(window.claude)(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){}})();

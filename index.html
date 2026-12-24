@@ -11,7 +11,7 @@
 </head>
 <body>
 <header>
-  <div class="seg" role="group" aria-label="Étape"><button id="mt">1. Lieu</button><button id="mp">2. Projet</button><button id="ml">3. Patchlists</button></div>
+  <div class="seg" role="group" aria-label="Étape"><button id="mt">1. Lieu</button><button id="mp">2. Projet</button><button id="ml">3. Patchlists</button><button id="mf" title="Fiches techniques">4. FT</button></div>
   <button class="ic" id="un" aria-label="Annuler"></button><button class="ic" id="re" aria-label="Rétablir"></button>
   <span class="sp"></span><span id="save" role="status"></span>
   <button id="bl">Strates</button><button id="br">Détails</button><button id="mn">Fichier</button>
@@ -24,8 +24,8 @@
   <div id="world"><div id="ls"></div><div id="lr"></div><svg class="w" id="sb"></svg><div id="ld"></div><svg class="w" id="sf"></svg></div>
   <div id="mq" hidden></div><div id="ban" hidden></div><div id="start" hidden></div>
   <div id="zoom"><button class="ic" id="zi" aria-label="Zoomer"></button><button class="ic" id="zo" aria-label="Dézoomer"></button><button class="ic" id="zf" aria-label="Tout cadrer"></button></div>
-  <div id="toast" role="status" hidden></div><div id="hint" hidden></div>
-</div>
+  <div id="hint" hidden></div>
+</div><div id="toast" role="status" style="z-index:6" hidden></div>
 <div id="lists" hidden></div>
 <aside id="right" aria-label="Liaisons et réglages"><div id="tabs" role="tablist"><button role="tab" id="t0">Liaisons</button><button role="tab" id="t1">Détails</button><button role="tab" id="t2">Règles</button></div><div id="pane"></div></aside>
 </main>
@@ -51,9 +51,10 @@
 <script src="js/16-survol.js"></script>
 <script src="js/17-gestes.js"></script>
 <script src="js/18-boite-ordre.js"></script>
-<script src="js/19-glisser-patchlist.js"></script>
-<script src="js/20-fichier.js"></script>
-<script src="js/21-actions.js"></script>
-<script src="js/22-demarrage.js"></script>
+<script src="js/19-fiches.js"></script>
+<script src="js/20-glisser-patchlist.js"></script>
+<script src="js/21-fichier.js"></script>
+<script src="js/22-actions.js"></script>
+<script src="js/23-demarrage.js"></script>
 </body>
 </html>

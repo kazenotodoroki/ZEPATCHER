@@ -1,7 +1,7 @@
 'use strict';
 /* ---------- état et index ---------- */
 let S=blank(),P,TA,BR,USED;                       // ports, tie-lines par port, ports par salle, port -> liaison
-let V=Object.assign({hide:{},fold:{},ties:'all',cords:true,skip:'',mute:{},solo:{},col:'type',shut:{},onlyUsed:false,exp:{},live:false,rib:false,mgrOff:false,ihi:false,noleft:false,pdir:'in'},lsGet('routing-studio-vue')||{});
+let V=Object.assign({hide:{},fold:{},ties:'all',cords:true,skip:'',mute:{},solo:{},col:'type',shut:{},onlyUsed:false,exp:{},live:false,rib:false,mgrOff:false,ihi:false,flow:true,fth:{},noleft:false,pdir:'in'},lsGet('routing-studio-vue')||{});
 let undo=[],redo=[],mode='tie',tab=0,sel=null,fol=null,arm=null,view={x:0,y:0,k:1},tieN=1,find='',order=null,ask=null,M=new Set,listOf='',lit='';
 function index(){P=new Map;TA=new Map;BR=new Map([['',[]],...S.rooms.map(r=>[r.id,[]])]);
   const INT=new Set(S.ties.filter(t=>t.int).flatMap(t=>[t.a,t.b]));S.devs.forEach((d,di)=>d.ports.forEach((p,i)=>{const o={p,d,i,di,pt:d.type==='bay',bay:d.type==='bay'||INT.has(p.id),room:d.room};P.set(p.id,o);BR.get(d.room)?.push(p.id)}));

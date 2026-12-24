@@ -71,3 +71,20 @@ test('tout dépatcher un appareil, puis annuler', async ({page}) => {
   await page.click('#un');
   expect(await depuis('Batterie')).toBe(10);
 });
+
+test('une fiche technique devient un élément et reste liée', async ({page}) => {
+  await page.click('[data-do=demo]'); await page.click('#mf');
+  for (const nom of ['Groupe A', 'Groupe B', 'Groupe C']) {
+    await page.click('[data-do=ftnew]'); await page.keyboard.type(nom); await page.keyboard.press('Enter');
+    await page.keyboard.type('Kick'); await page.keyboard.press('Tab'); await page.keyboard.type('B52'); await page.keyboard.press('Enter');
+    await page.keyboard.type('Voix'); await page.keyboard.press('Enter');
+  }
+  await expect(page.locator('.ft')).toHaveCount(3);
+  await page.locator('.ft').first().locator('[data-ftadd]').click();
+  await page.click('[data-do=hand]'); await page.click('#mf');
+  const c = page.locator('.ft').first().locator('[data-c=n]').first();
+  await c.fill('Grosse caisse'); await c.press('Tab');
+  const s = await etat(page), d = s.devs.find(x => x.ft);
+  expect(s.fts.map(f => f.rows.length)).toEqual([2, 2, 2]);
+  expect(d.ports.map(p => [p.n, p.mic || ''])).toEqual([['Grosse caisse', 'B52'], ['Voix', '']]);
+});

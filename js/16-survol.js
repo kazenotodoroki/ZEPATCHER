@@ -6,4 +6,4 @@ function hoverIds(e){let el=e.target;if(!el.closest)return [[]];if(el.closest('s
   const c=el.closest('[data-conn]');if(c&&!c.closest('dialog'))return one(c.dataset.conn)||[[]];const t=el.closest('[data-tie]');if(t)return ch(t.dataset.tie);
   const h=el.closest('.dev>h3');if(h){const id=h.parentNode.dataset.dev,cs=S.conns.filter(c=>connOn(c)&&[c.s,c.t,...(c.route||[]).flatMap(g=>[g.a,g.b])].some(i=>P.get(i).d.id===id));return [cs.map(c=>c.id),'']}
   return [[]]}
-addEventListener('pointermove',e=>{if(e.pointerType==='touch'||e.buttons||dlg.open||G||mode==='list')return;let [ids,t]=hoverIds(e);if(!ids.length)return light(...base());const h=e.target.closest?.('.dev>h3');if(h&&ids.length)t=ids.length+' liaison'+(ids.length>1?'s passent':' passe')+' par '+h.textContent.trim();light(ids,t)});
+addEventListener('pointermove',e=>{if(e.pointerType==='touch'||e.buttons||dlg.open||G||mode==='list'||mode==='ft')return;let [ids,t]=hoverIds(e);if(!ids.length)return light(...base());const h=e.target.closest?.('.dev>h3');if(h&&ids.length)t=ids.length+' liaison'+(ids.length>1?'s passent':' passe')+' par '+h.textContent.trim();light(ids,t)});
