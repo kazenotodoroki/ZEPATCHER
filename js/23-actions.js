@@ -51,6 +51,7 @@ const DO={
   hideleft(){setLeft(false,innerWidth<640);setTimeout(fit)},showleft(){setLeft(true);setTimeout(fit)},unpatch(){openUnpatch()},
   unall(){const d=find1(sel),q=patchOf(d),ck=i=>!!$(i)?.checked,kill=new Set([...(ck('ud')?q.dan:[]),...(ck('ui')?q.int:[]),...(ck('ut')?q.ties:[])].map(t=>t.id)),cs=ck('uc'),n=kill.size+(cs?q.conns.length:0);dlg.close();if(!n)return;fol=pin=null;
     commit(()=>{S.conns=S.conns.flatMap(c=>cutConn(c,cs?q.on:()=>false,kill));S.ties=S.ties.filter(t=>!kill.has(t.id))},d.name+' dépatché : '+n+' liaison'+(n>1?'s retirées':' retirée')+'.')},
+  solidtg(){V.solid=!V.solid;saveV();render()},
   flowtg(){V.flow=!V.flow;saveV();render();waveOn();if(V.flow&&matchMedia('(prefers-reduced-motion:reduce)').matches)toast('Votre système demande de réduire les animations : le sens du signal n’est pas animé.')},
   ihitg(){V.ihi=!V.ihi;saveV();render()},
   mgrtg(){V.mgrOff=!V.mgrOff;sel=null;saveV();RB=null;render();fit()},
