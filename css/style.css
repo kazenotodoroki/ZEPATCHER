@@ -44,7 +44,7 @@ aside{width:264px;flex:none;background:var(--panel);overflow-y:auto;padding:12px
 .p.no{cursor:not-allowed}.p.no::before{background:#4a4a51}
 .p:not(.no):hover::before,.p.arm::before,.p.tg::before{box-shadow:0 0 0 2px #fff}
 .p.lit::before{background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 75%,transparent)}
-.io:has(.lit) span{color:#fff}.fdot{position:absolute;top:6px;width:8px;height:8px;border-radius:50%;background:var(--jack);border:1px solid var(--edge);pointer-events:none}.dev>.fdot{top:5px}.fdot.i{left:-5px}.fdot.o{right:-5px}
+.io:has(.lit) span{color:#fff}.fdot{position:absolute;top:6px;width:8px;height:8px;border-radius:50%;background:var(--jack);border:1px solid var(--edge);pointer-events:none}.dev>.fdot{top:5px}.io>.fdot{top:2.5px}.fdot.lit{background:#fff!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 75%,transparent)}.fdot.i{left:-5px}.fdot.o{right:-5px}
 .dev .pen{cursor:pointer;display:none}.dev:hover .pen,.dev.sel .pen,.dev .pen:focus-visible{display:block}
 .tg2[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 #mq{position:absolute;border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);pointer-events:none}
@@ -56,6 +56,7 @@ svg.w g,.dev,.room{transition:opacity .12s}
 svg.w g.lit path:first-child{stroke:var(--acc);stroke-width:2.4}.dev.lit{border-color:var(--acc)}
 #stage.hov #up{opacity:1!important}
 .dim{opacity:.25}
+body.full header,body.full #bar,body.full #left,body.full #lo,body.full #right,body.full #trace{display:none!important}body.full #zoom{opacity:.35}body.full #zoom:hover,body.full #zoom:focus-within{opacity:1}@media(pointer:coarse){body.full #zoom{opacity:.75}}
 #zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:4px}
 #ban{position:absolute;left:12px;bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:5px 6px 5px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;cursor:default;font-size:14px;max-width:calc(100% - 24px)}
 #ban p{margin:0}#ban button{min-height:30px;font-size:14px}

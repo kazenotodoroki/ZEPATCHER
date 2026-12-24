@@ -5,10 +5,12 @@ const HD=20,RH=15;
 const live=id=>{const e=NET.get(id);return !!e&&(!!e.c||mode==='tie'||!P.get(e.n[0]).pt&&!P.get(e.n.at(-1)).pt)};
 const seen=(d,p)=>force.has(d.id)||!kMuted(p.k)&&(!V.live||live(p.id));
 const blk=(d,p)=>p.b||(!d.proj?KS[p.k]:'');
-const bkey2=(d,side,b)=>'k'+d.id+side+b;
+const bkey2=(d,side,b)=>'#'+d.id+side+b;
+// repli d'une série : 0 ouverte, 1 repliée, 2 seulement ce qui est branché (grandes séries à la création, anciens replis)
+const fst=k=>V.fold[k]??(V.fold['k'+k.slice(1)]?2:0);
 const split=d=>{const sides={l:[],r:[]};d.ports.forEach(p=>{if(!seen(d,p))return;if(d.type==='bay'){sides.l.push(p);sides.r.push(p)}else sides[gside({p,d})].push(p)});
-  const heads=(L,sd)=>{const side=d.type==='bay'?'l':sd;const out=[];let last='';for(const p of L){let b=blk(d,p);if(b&&!p.b&&L.filter(q=>blk(d,q)===b).length<2)b='';if(b!==last){last=b;if(b){const all=d.ports.filter(q=>blk(d,q)===b&&(d.type==='bay'||gside({p:q,d})===side));out.push({h:b,side:sd,n:all.length,u:all.filter(q=>NET.has(q.id)).length,f:!!V.fold[bkey2(d,side,b)]})}}if(b&&V.fold[bkey2(d,side,b)]&&!NET.has(p.id))continue;out.push(p)}return out};return [heads(sides.l,'l'),heads(sides.r,'r')]};
-function geo(d){const f=!!V.fold[d.id],[L,R]=split(d),n=Math.max(1,L.length,R.length),m=new Map,ser=!d.proj,w=d.type==='bay'?(ser?200:170):L.length&&R.length?(ser?340:240):L.length?(ser?220:180):(ser?150:d.ports.some(p=>p.mic)?180:116);for(const Q of [L,R])Q.forEach((p,i)=>p.h||m.set(p.id,f?HD/2:HD+3+RH*i+RH/2));return {w,h:f?HD+1:HD+7+RH*n,m,L,R,f}}
+  const heads=(L,sd)=>{const side=d.type==='bay'?'l':sd;const out=[];let last='';for(const p of L){let b=blk(d,p);if(b&&!p.b&&L.filter(q=>blk(d,q)===b).length<2)b='';if(b!==last){last=b;if(b){const all=d.ports.filter(q=>blk(d,q)===b&&(d.type==='bay'||gside({p:q,d})===side));out.push({h:b,side:sd,n:all.length,u:all.filter(q=>NET.has(q.id)).length,f:fst(bkey2(d,side,b))===1,k:p.k,ids:[]})}}const z=b?fst(bkey2(d,side,b)):0;if(z===1){out.at(-1).ids.push(p.id);continue}if(z&&!NET.has(p.id))continue;out.push(p)}return out};return [heads(sides.l,'l'),heads(sides.r,'r')]};
+function geo(d){const f=!!V.fold[d.id],[L,R]=split(d),n=Math.max(1,L.length,R.length),m=new Map,ser=!d.proj,w=d.type==='bay'?(ser?200:170):L.length&&R.length?(ser?340:240):L.length?(ser?220:180):(ser?150:d.ports.some(p=>p.mic)?180:116);for(const Q of [L,R])Q.forEach((p,i)=>{const y=f?HD/2:HD+3+RH*i+RH/2;p.h?p.ids.forEach(x=>m.set(x,y)):m.set(p.id,y)});return {w,h:f?HD+1:HD+7+RH*n,m,L,R,f}}
 const inMode=d=>!(d.proj&&mode==='tie');
 const gof=d=>d.grp&&S.groups.find(g=>g.id===d.grp),memb=g=>S.devs.filter(d=>d.grp===g.id&&inMode(d)),gfold=g=>V.fold[g.id]&&!force.has(g.id);
 function gbox(g){const M=memb(g).filter(d=>showD(d));if(!M.length)return null;const x=Math.min(...M.map(d=>d.x)),y=Math.min(...M.map(d=>d.y));if(gfold(g))return {x:x-10,y:y-28,w:140,h:22};return {x:x-10,y:y-28,w:Math.max(...M.map(d=>d.x+geo(d).w))-x+20,h:Math.max(...M.map(d=>d.y+geo(d).h))-y+38}}
