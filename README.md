@@ -11,7 +11,7 @@ Schémas de routing pour studio et scène : lieux, tie-lines, patchs, Dante et p
 3. **Patchlists** : une liste par appareil, dans l'ordre voulu, avec export PDF et CSV.
 
 - Câbles toujours à angles droits, chacun dans son couloir, sans passer sur les modules.
-- Le câblage de base reste sans nom : une ligne prend un nom quand elle est patchée, ou par double-clic.
+- Un patch n'a pas de nom à lui : chaque point et chaque entrée affichent la vraie source (micro branché, connecteur renommé ou sortie de l'appareil d'origine). Double-clic pour nommer une ligne.
 - Copie d'appareils et modèles personnels (batterie, guitare, etc.).
 - Niveaux de signal distincts : micro, ligne, casque, reamp, haut-parleur, plus USB, soft patch, Dante, RJ45 et MIDI.
 - Le Dante Manager reprend seul toutes les E/S Dante ; on peut l'afficher ou le masquer.
