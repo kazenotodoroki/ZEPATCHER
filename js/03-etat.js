@@ -13,7 +13,7 @@ const taken=(id,side)=>{const o=P.get(id);return !!o.p.off||(o.bay?(side==='l'?T
 const dead=(id,side)=>!(P.get(id).p.k==='dante'&&!P.get(id).p.off&&MG())&&taken(id,side)&&!(mode==='patch'&&USED.has(id));
 function used(cs){const m=new Map;for(const c of cs){m.set(c.s,c);m.set(c.t,c);for(const g of c.route||[]){m.set(g.a,c);m.set(g.b,c)}}return m}
 const canCord=id=>!P.get(id).p.off&&!(P.get(id).p.k==='dante'&&MG())&&(P.get(id).bay?!(TI.has(id)&&TO.has(id)):!TA.has(id));
-const KS={mic:'MIC',line:'LINE',rj45:'RJ45',dig:'DIGITAL',midi:'MIDI',hp:'HP',usb:'USB',soft:'SOFT',dante:'DANTE'},pad2=n=>String(n).padStart(2,'0');
+const KS={mic:'MIC',line:'LINE',phones:'PHONES',reamp:'REAMP',rj45:'RJ45',dig:'DIGITAL',midi:'MIDI',hp:'HP',usb:'USB',soft:'SOFT',dante:'DANTE'},pad2=n=>String(n).padStart(2,'0');
 // nom affiché : TYPE IN 05, sauf si le connecteur a un nom à lui
 function lab(o){const {p,d}=o,m=String(p.n).match(/^(.*?)\s*(\d+)$/),T=p.b||KS[p.k];if(m&&['',T.toLowerCase(),KS[p.k].toLowerCase()].includes(m[1].trim().toLowerCase()))return T+(d.type==='bay'||p.d==='io'?'':p.d==='in'?' IN':' OUT')+' '+pad2(+m[2]);return m&&!d.proj&&m[1]?m[1].trim()+' '+pad2(m[2]):p.n}
 const pn=id=>{const o=P.get(id);if(!o)return '?';const l=String(lab(o));return l.toLowerCase().startsWith(o.d.name.toLowerCase()+' ')?l:o.d.name+' '+l};

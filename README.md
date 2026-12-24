@@ -10,6 +10,7 @@ Schémas de routing pour studio et scène : lieux, tie-lines, patchs, Dante et p
 2. **Projet** : on ajoute les micros, instruments et retours d'une session, et on patche à la main ou automatiquement. Chaque projet garde son propre patch.
 3. **Patchlists** : une liste par appareil, dans l'ordre voulu, avec export PDF et CSV.
 
+- Niveaux de signal distincts : micro, ligne, casque, reamp, haut-parleur, plus USB, soft patch, Dante, RJ45 et MIDI.
 - Le Dante Manager reprend seul toutes les E/S Dante ; on peut l'afficher ou le masquer.
 - Survoler un connecteur allume tout le trajet du signal, même à travers plusieurs patchs.
 - Le ruban déroule les appareils de sortie à entrée, sans fin.

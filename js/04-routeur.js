@@ -27,7 +27,7 @@ const rank=s=>{const o=P.get(s);return o.di*1000+o.i};
 const err=m=>{throw {msg:m}};
 function cands(s,tg,us,bays){const o=P.get(s),m=new Map,L=tg.port?[tg.port]:tg.dev?S.devs.find(d=>d.id===tg.dev).ports.map(p=>p.id):BR.get(tg.room);
   for(const id of L){const e=P.get(id);if(id===s||us.has(id)||e.p.off||cls(e.p.k)!==cls(o.p.k)&&(tg.port||!S.ties.some(t=>t.int))||!isIn(e))continue;
-    if(!tg.port){if(e.d===o.d||e.bay&&!e.pt)continue;if(tg.room&&e.pt!==!!bays)continue;if(!e.pt&&o.p.k==='mic'&&e.p.k==='line')continue}
+    if(!tg.port){if(e.d===o.d||e.bay&&!e.pt&&(e.p.d!=='in'||!canCord(id)))continue;if(tg.room&&e.pt!==!!bays)continue;if(!e.pt&&!o.pt&&LV.includes(o.p.k)&&LV.includes(e.p.k)&&o.p.k!==e.p.k&&o.p.k!=='line')continue}
     m.set(id,tg.port?0:.02*e.i+.001*e.di+(cls(o.p.k)!==cls(e.p.k)?0:!e.bay&&o.p.k!==e.p.k?50:0))}return m}
 // branche s vers la cible ; renvoie la nouvelle liste
 // suit le câblage fixe depuis un point de patch jusqu'à l'appareil au bout

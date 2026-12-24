@@ -5,7 +5,7 @@ const kcol=k=>'var(--c'+k+')';
 // une liaison prend la couleur de ce qui passe dans le câble à cet endroit
 const linkCol=(a,b,c)=>{const A=P.get(a).p.k,B=P.get(b).p.k,v=c&&A==='rj45'&&vlanOf(c);return v?PAL[v.color]:kcol(B==='soft'?B:A)};
 const colorOf=c=>{if(V.col==='src')return PAL[P.get(c.s).d.color%PAL.length];const v=vlanOf(c);return v?PAL[v.color]:'var(--c'+P.get(c.s).p.k+')'};
-const fam=k=>k==='mic'||k==='line'||k==='hp'?'audio':k;
+const fam=k=>LV.includes(k)||k==='hp'?'audio':k;
 const tags=d=>String(d.tags||'').split(',').map(x=>x.trim()).filter(Boolean);
 const keys=c=>{const s=P.get(c.s),t=P.get(c.t),v=vlanOf(c);return ['l:proj','k:'+fam(s.p.k),'k:'+s.p.k,'r:'+s.room,'s:'+rm(s.room).site,'d:'+s.d.id,'d:'+t.d.id,...[...new Set([c.s,c.t,...(c.route||[]).flatMap(g=>[g.a,g.b])].map(i=>P.get(i)?.d.grp).filter(Boolean))].map(g=>'g:'+g),...(s.p.k==='rj45'?['v:'+(v?v.id:'none')]:[]),...tags(s.d).map(x=>'t:'+x),...tags(t.d).map(x=>'t:'+x)]};
 const bkey=t=>'b:'+P.get(t.a).d.id+'|'+P.get(t.b).d.id;
