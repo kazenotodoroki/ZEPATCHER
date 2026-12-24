@@ -52,7 +52,7 @@ svg.w{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;point
 svg.w path{fill:none;stroke-linecap:round}#sf *{pointer-events:none}svg.w .h{stroke:transparent;stroke-width:9;pointer-events:stroke;cursor:pointer}
 svg.w g,.dev,.room{transition:opacity .12s}
 .hov svg.w g:not(.lit):not(#ghost){opacity:.16}
-svg.w .fl{stroke:#fff;stroke-width:1.8;stroke-dasharray:4 66;opacity:.85;animation:fl 2s linear infinite}@keyframes fl{to{stroke-dashoffset:-70}}svg.w .fl.q{display:none}svg.w g.lit .fl.q{display:inline}@media (prefers-reduced-motion:reduce){svg.w .fl{display:none}}svg.w g.in{opacity:.16}.ihi svg.w g.in{opacity:.95}.ihi svg.w g.in path{stroke-width:1.7}svg.w g.in.lit{opacity:1!important}.hov svg.w g.in:not(.lit){opacity:.06!important}
+svg.w .fl{stroke:#fff;stroke-width:1.8;stroke-dasharray:4 66;opacity:.85;animation:fl 2s linear infinite}@keyframes fl{to{stroke-dashoffset:-70}}.hov svg.w g:not(.lit) .fl{display:none}@media (prefers-reduced-motion:reduce){svg.w .fl{display:none}}svg.w g.in{opacity:.16}.ihi svg.w g.in{opacity:.95}.ihi svg.w g.in path{stroke-width:1.7}svg.w g.in.lit{opacity:1!important}.hov svg.w g.in:not(.lit){opacity:.06!important}
 svg.w g.lit path:first-child{stroke:var(--acc);stroke-width:2.4}.dev.lit{border-color:var(--acc)}
 #stage.hov #up{opacity:1!important}
 .dim{opacity:.25}
