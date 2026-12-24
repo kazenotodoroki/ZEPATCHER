@@ -1,7 +1,7 @@
 'use strict';
 /* ---------- patch automatique ---------- */
 const nio=d=>d.ports.filter(p=>p.d==='io').length,both=d=>!!d.mgr||d.ports.some(p=>p.d==='in')&&d.ports.some(p=>p.d==='out');
-function pending(){const L=[];for(const d of S.devs){if(!d.proj)continue;const m=new Map;for(const p of d.ports)if(!USED.has(p.id)&&!p.off&&!(p.k==='dante'&&MG())){const k=(p.d==='in'?'in':'out')+cls(p.k);m.has(k)||m.set(k,{d,dir:p.d==='in'?'in':'out',cl:cls(p.k),ids:[]});m.get(k).ids.push(p.id)}L.push(...m.values())}return L}
+function pending(){const L=[];for(const d of S.devs){if(!d.proj)continue;const m=new Map;for(const p of d.ports)if(!USED.has(p.id)&&!LI.has(p.id)&&!p.off&&!(p.k==='dante'&&MG())){const k=(p.d==='in'?'in':'out')+cls(p.k);m.has(k)||m.set(k,{d,dir:p.d==='in'?'in':'out',cl:cls(p.k),ids:[]});m.get(k).ids.push(p.id)}L.push(...m.values())}return L}
 function targets(it){const L=S.devs.filter(e=>e!==it.d&&e.type==='gear'&&e.ports.some(p=>cls(p.k)===it.cl&&(it.dir==='out'?p.d!=='out':p.d==='out')));const main=L.filter(e=>both(e)||nio(e)>4);return main.length?[...main,...L.filter(e=>!main.includes(e)&&it.dir==='out'&&it.cl!=='ana')]:L}
 function tryItem(it,e,cs){let n=0,why='';if(it.dir==='out'){for(const s of it.ids){try{cs=attach(cs,s,{dev:e.id}).cs;n++}catch(x){if(x instanceof Error)throw x;why=x.msg;break}}}
   else{const us=used(cs),src=e.ports.filter(p=>p.d==='out'&&cls(p.k)===it.cl&&!us.has(p.id)&&(p.k===P.get(it.ids[0]).p.k||p.k==='line'||!LV.includes(p.k))).sort((a,b)=>(b.k===P.get(it.ids[0]).p.k)-(a.k===P.get(it.ids[0]).p.k)).map(p=>p.id);for(let i=0;i<it.ids.length;i++){if(!src[i]){why='Plus de sortie libre sur '+e.name+'.';break}try{cs=attach(cs,src[i],{port:it.ids[i]}).cs;n++}catch(x){if(x instanceof Error)throw x;why=x.msg;break}}}

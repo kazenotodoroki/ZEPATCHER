@@ -14,6 +14,7 @@ Schémas de routing pour studio et scène : lieux, tie-lines, patchs, Dante et p
 - Câbles toujours à angles droits, chacun dans son couloir, sans passer sur les modules.
 - Chaque point de patch et chaque entrée affichent ce qui leur arrive : le micro branché ou, à défaut, le premier point de la ligne. Double-clic pour nommer une ligne.
 - Sens du signal, en option : les câbles ondulent à peine, et nettement sur la ligne sélectionnée.
+- Patch interne dans les deux sens : entrée vers sortie, ou sortie renvoyée dans une entrée du même appareil. Le signal suit le geste.
 - Multicast : une sortie autorisée (Dante, soft patch, USB, analogique) alimente plusieurs entrées.
 - Copie d'appareils et modèles personnels (batterie, guitare, etc.).
 - Niveaux de signal distincts : micro, ligne, casque, reamp, haut-parleur, plus USB, soft patch, Dante, RJ45 et MIDI.

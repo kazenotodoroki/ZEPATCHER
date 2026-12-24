@@ -8,7 +8,7 @@ function route(s,cand,us,ban){
     if(n.fin){const r=[];for(let x=n.prev;x.prev;x=x.prev)r.unshift({y:x.via,a:x.prev.id,b:x.id,...(x.tie?{tie:x.tie}:{})});return {t:n.prev.id,r,c:n.c}}
     if(n.id!==s&&cand.has(n.id)){q.push({fin:1,id:n.id,via:'!',c:n.c+cand.get(n.id),prev:n})}
     const o=P.get(n.id);if(n.id!==s&&!o.bay)continue;
-    for(const t of TA.get(n.id)||[]){const e=t.a===n.id?t.b:t.a;if(!ok(e,t.int?null:n.id)||ban?.has(t.id))continue;const oe=P.get(e);if(!oe.bay&&!cand.has(e))continue;
+    for(const t of TA.get(n.id)||[]){if(LP.has(t.id))continue;const e=t.a===n.id?t.b:t.a;if(!ok(e,t.int?null:n.id)||ban?.has(t.id))continue;const oe=P.get(e);if(!oe.bay&&!cand.has(e))continue;
       q.push({id:e,via:'tie',tie:t.id,c:n.c+1+(S.rules.pri==='bay'&&!oe.bay?30:0),prev:n})}
     if(n.via==='cord'||!canCord(n.id))continue;
     const reach=(rid,extra)=>{for(const e of BR.get(rid)||[]){if(!ok(e,n.id)||!canCord(e))continue;const oe=P.get(e);if(!cand.has(e)&&!(oe.bay&&TA.has(e)))continue;
@@ -31,7 +31,7 @@ function cands(s,tg,us,bays){const o=P.get(s),m=new Map,L=tg.port?[tg.port]:tg.d
     m.set(id,tg.port?0:.02*e.i+.001*e.di+(cls(o.p.k)!==cls(e.p.k)?0:!e.bay&&o.p.k!==e.p.k?50:0))}return m}
 // branche s vers la cible ; renvoie la nouvelle liste
 // suit le câblage fixe depuis un point de patch jusqu'à l'appareil au bout
-function walk(id,skip){const segs=[];let cur=id,pv=skip;while(segs.length<60&&(cur===id||P.get(cur).bay)){const t=(TA.get(cur)||[]).find(t=>t.id!==pv);if(!t)break;const e=t.a===cur?t.b:t.a;segs.push({y:'tie',a:cur,b:e,tie:t.id});cur=e;pv=t.id}return {end:cur,segs}}
+function walk(id,skip){const segs=[];let cur=id,pv=skip;while(segs.length<60&&(cur===id||P.get(cur).bay)){const t=(TA.get(cur)||[]).find(t=>t.id!==pv&&!LP.has(t.id));if(!t)break;const e=t.a===cur?t.b:t.a;segs.push({y:'tie',a:cur,b:e,tie:t.id});cur=e;pv=t.id}return {end:cur,segs}}
 const flip=L=>[...L].reverse().map(g=>({...g,a:g.b,b:g.a}));
 // branchement à la main : exactement ce qui est tiré, prolongé par le câblage du patch
 function manual(cs,s,p,at){const mc=mcOk(s);let start=s,pre=[];let old=oldOf(cs,s,at);if(at&&at!==s&&old?.route&&old.t===at&&P.get(at).bay){start=at;pre=old.route}else if(P.get(s).bay&&!old){const w=walk(s);if(w.segs.length){if(!isOut(P.get(w.end))&&!P.get(w.end).bay)err('« '+pn(s)+' » mène déjà à '+pn(w.end)+' : branchez-y une source.');pre=flip(w.segs);s=w.end;old=mc?undefined:oldOf(cs,s)}}
