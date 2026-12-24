@@ -27,6 +27,7 @@ if [ -z "$ok" ]; then
 fi
 rm -rf src; mv src.new src
 git -C src rev-parse HEAD > .deployed-commit
-podman untag localhost/zepatch:new >/dev/null 2>&1 || true
+# le deuxieme nom est indispensable : sans lui, podman retire tous les noms, :latest compris
+podman untag localhost/zepatch:new localhost/zepatch:new >/dev/null 2>&1 || true
 podman image prune -f >/dev/null
 echo "ZePatch a jour : ${new:0:7}"
