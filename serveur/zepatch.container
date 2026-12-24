@@ -1,0 +1,20 @@
+[Unit]
+Description=ZePatch (schemas de routing)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=localhost/zepatch:latest
+ContainerName=zepatch
+PublishPort=5080:5080/tcp
+UserNS=keep-id
+Volume=%h/data:/data
+EnvironmentFile=%h/zepatch.env
+NoNewPrivileges=true
+DropCapability=all
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

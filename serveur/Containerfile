@@ -1,0 +1,9 @@
+FROM docker.io/library/python:3.12-slim
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 ZEPATCH_DATA=/data
+WORKDIR /app
+COPY index.html favicon.svg ./
+COPY css ./css
+COPY js ./js
+COPY serveur/serveur.py ./serveur/
+EXPOSE 5080
+CMD ["python", "serveur/serveur.py"]

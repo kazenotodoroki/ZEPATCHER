@@ -1,0 +1,6 @@
+[Unit]
+Description=Mise a jour de ZePatch depuis GitHub
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash %h/update.sh

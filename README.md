@@ -32,9 +32,7 @@ Ouvrir `index.html` directement dans le navigateur marche aussi.
 
 ## Données
 
-Tout est enregistré dans le navigateur (`localStorage`), rien n'est envoyé à un serveur. Pour changer d'ordinateur ou partager un studio : **Fichier**, « Télécharger le studio complet (JSON) », puis « Ouvrir un studio (JSON) ».
-
-Les polices (Google Fonts) et la bibliothèque PDF (jsPDF, au premier export) sont chargées depuis internet.
+Ouvert tel quel, ZePatch garde tout dans le navigateur (`localStorage`). Installé avec son petit serveur (voir plus bas), il garde le studio dans un fichier partagé entre vos appareils. **Fichier**, « Télécharger le studio complet (JSON) » permet aussi de le transporter.
 
 ## Code
 
@@ -44,10 +42,31 @@ JavaScript sans framework. Les fichiers de `js/` sont de simples scripts qui par
 |---|---|
 | `03-etat`, `04-routeur`, `05-dante` | données, recherche de chemin, routage Dante |
 | `07-enregistrement`, `21-fichier` | annulation, sauvegarde, import et export, PDF |
+| `serveur`, `serveur/` | enregistrement partagé, conteneur Podman |
 | `08-reseau` à `11-panneaux` | qui est branché où, placement, dessin, strates |
 | `12-patch-auto`, `13-patchlists`, `20-glisser-patchlist` | patch automatique et patchlists |
 | `19-fiches` | fiches techniques |
 | `15-formulaires` à `17-gestes`, `22-actions` | formulaires, survol, souris et tactile, boutons |
+
+## Installer sur un serveur (Podman)
+
+`serveur/serveur.py` sert l'application sur le port 5080, demande un mot de passe et enregistre le studio dans `data/studio.json`, avec une copie par jour. Il n'a aucune dépendance. Avec Podman sans root et un utilisateur dédié `zepatch` :
+
+```sh
+sudo useradd -m -s /bin/bash zepatch && sudo loginctl enable-linger zepatch
+sudo machinectl shell zepatch@
+# puis, en tant que zepatch :
+git clone --depth 1 https://github.com/kazenotodoroki/ZEPATCHER.git ~/src
+mkdir -p ~/data ~/.config/containers/systemd ~/.config/systemd/user
+cp ~/src/serveur/zepatch.container ~/.config/containers/systemd/
+cp ~/src/serveur/zepatch-update.* ~/.config/systemd/user/ && cp ~/src/serveur/update.sh ~/
+(umask 077; printf 'ZEPATCH_USER=moi\nZEPATCH_PASS=%s\n' "$(openssl rand -hex 8)" > ~/zepatch.env)
+podman build -t localhost/zepatch:latest -f ~/src/serveur/Containerfile ~/src
+systemctl --user daemon-reload && systemctl --user start zepatch
+systemctl --user enable --now zepatch-update.timer   # mise à jour de nuit depuis main
+```
+
+La connexion est en HTTP simple : à garder sur un réseau privé ou un VPN.
 
 ## Tests
 

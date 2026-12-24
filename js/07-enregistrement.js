@@ -6,7 +6,7 @@ function swap(from,to){if(!from.length)return;to.push(JSON.stringify(S));S=JSON.
 function changed(){dirty=true;lsSet('routing-studio',S);clearTimeout(saver);saver=setTimeout(push,700);status(dbDoc?'Enregistrement…':'Enregistré dans ce navigateur')}
 const status=t=>$('save').textContent=t;
 async function push(){if(!dbDoc||!dbReady)return;if(busy){pend=true;return}busy=true;status('Enregistrement…');
-  try{const j=JSON.stringify(S);lastSeen=j;await dbDoc.set({json:j,by:cli,at:Date.now()});dirty=false;status('Enregistré')}catch(e){status('Lecture seule : vos changements restent dans ce navigateur')}
+  try{const j=JSON.stringify(S);lastSeen=j;await dbDoc.set({json:j,by:cli,at:Date.now()});dirty=false;status('Enregistré')}catch(e){if(window.zeServeur){status('Serveur injoignable : vos changements restent ici, nouvel essai bientôt');clearTimeout(saver);saver=setTimeout(push,8000)}else status('Lecture seule : vos changements restent dans ce navigateur')}
   busy=false;if(pend){pend=false;push()}}
 function valid(s){return s&&Array.isArray(s.rooms)&&Array.isArray(s.devs)&&Array.isArray(s.ties)&&Array.isArray(s.conns)&&s.devs.every(d=>Array.isArray(d.ports)&&(d.proj||d.room===''||s.rooms.some(r=>r.id===d.room)))}
 const cid=x=>String(x).replace(/[^\w-]/g,'');
@@ -22,14 +22,14 @@ function load(s){const id=x=>String(x).replace(/[^\w-]/g,'');if(!(s.v>=3))conver
   S=s;heal()}
 // un studio d'avant la v3 n'est pas écrasé : on repart de zéro et il reste récupérable
 function open3(s){if(s.v>=3)return load(s);const b=blank();b.old=JSON.stringify(s);load(b)}
-async function connectDb(){let db=null;try{db=await window.claude?.use?.('db')}catch(e){}if(!db){status('Enregistré dans ce navigateur');return}
+async function connectDb(){let db=null;try{db=await window.claude?.use?.('db')||await window.zeServeur?.()}catch(e){}if(!db){status('Enregistré dans ce navigateur');return}
   dbDoc=db.doc('studio/main');status('Chargement…');const tm=setTimeout(()=>{if(!dbReady)status('Sauvegarde en ligne injoignable')},10000);
   dbDoc.onSnapshot(sn=>{clearTimeout(tm);if(!sn.exists){if(sn.metadata?.fromCache)return;if(!dbReady){dbReady=true;status('Enregistré');if(dirty)push()}return}
     const v=sn.data(),first=!dbReady;dbReady=true;if(v.by===cli||v.json===lastSeen){return}
-    if(!first&&(dirty||busy))return;
+    const ae=document.activeElement;if(!first&&ae?.closest?.('.ft')&&ae.value!==ae.defaultValue&&!dirty)ftSave([ae.closest('.ft')]);if(!first&&(dirty||busy))return;
     try{const s=JSON.parse(v.json);if(!valid(s))return;const same=v.json===JSON.stringify(S);lastSeen=v.json;if(same){status('Enregistré');return}
       if(first&&dirty){undo.push(JSON.stringify(S));toast('Version enregistrée chargée. « Annuler » revient à vos modifications.')}
-      dirty=false;open3(s);mode=S.sites.length&&S.projs.length?'patch':'tie';lsSet('routing-studio',S);if(fol&&!S.conns.some(c=>c.id===fol))fol=null;if(sel&&!find1(sel))sel=null;render();if(first)fit();status('Enregistré')}catch(e){}
+      dirty=false;open3(s);if(first)mode=S.sites.length&&S.projs.length?'patch':'tie';lsSet('routing-studio',S);if(fol&&!S.conns.some(c=>c.id===fol))fol=null;if(sel&&!find1(sel))sel=null;render();if(first)fit();status('Enregistré')}catch(e){}
   },()=>{clearTimeout(tm);status('Enregistré dans ce navigateur')})}
 let tt;function toast(m,bad){if(!m)return;const t=$('toast');t.textContent=m;t.className=bad?'bad':'';t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,Math.max(3500,m.length*65))}
 const saveV=()=>lsSet('routing-studio-vue',V);
