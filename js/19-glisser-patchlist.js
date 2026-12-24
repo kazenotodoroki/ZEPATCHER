@@ -1,0 +1,10 @@
+'use strict';
+/* ---------- glisser dans la patchlist ---------- */
+let TD=null;$('lists').addEventListener('pointerdown',e=>{const h=e.target.closest('[data-th]'),c=e.target.closest('[data-tc]');if(!h&&!c||e.button)return;if(h||e.pointerType==='mouse')e.preventDefault();const i=h&&+h.dataset.th;TD={x:e.clientX,y:e.clientY,mv:false,rows:h?(TS.has(i)?[...TS].sort((a,b)=>a-b):[i]):null,ports:c?c.dataset.tc.split(','):null,t:h?(TS.has(i)&&TS.size>1?TS.size+' pistes':'Piste '+pad2(i+1)):(c.querySelector('b')?.textContent||c.textContent).trim()}});
+const trAt=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-tr]');
+addEventListener('pointermove',e=>{if(!TD)return;if(!TD.mv&&Math.hypot(e.clientX-TD.x,e.clientY-TD.y)<6)return;TD.mv=true;const g=$('drag');g.hidden=false;g.textContent=TD.t;g.style.left=e.clientX+14+'px';g.style.top=e.clientY+10+'px';document.querySelectorAll('tr.dz').forEach(x=>x.classList.remove('dz'));trAt(e)?.classList.add('dz');const L=$('lists'),b=L.getBoundingClientRect();if(e.clientY<b.top+50)L.scrollTop-=14;else if(e.clientY>b.bottom-50)L.scrollTop+=14});
+const tdEnd=e=>{if(!TD)return;const t=TD;TD=null;$('drag').hidden=true;document.querySelectorAll('tr.dz').forEach(x=>x.classList.remove('dz'));if(e.type==='pointercancel')return;
+  if(!t.mv){if(t.ports)edT(T=>{const on=new Set(T.map(x=>x.p));const n=t.ports.filter(p=>!on.has(p));return n.length?putPorts(T,T.length,n):T});return}
+  const tr=trAt(e);if(!tr)return;const at=+tr.dataset.tr;if(t.ports)return edT(T=>putPorts(T,at,t.ports));edT(T=>{const mark=T[at],mv=t.rows.map(i=>T[i]).filter(Boolean);if(mv.includes(mark))return T;const rest=T.filter(x=>!mv.includes(x)),down=t.rows[0]<at;let k=mark?rest.indexOf(mark)+(down?1:0):rest.length;rest.splice(k,0,...mv);return rest})};
+addEventListener('pointerup',tdEnd);addEventListener('pointercancel',tdEnd);
+$('lists').addEventListener('keydown',e=>{const h=e.target.closest('[data-th]');if(!h||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const i=+h.dataset.th,j=i+(e.key==='ArrowUp'?-1:1);edT(T=>{if(T[j])[T[i],T[j]]=[T[j],T[i]]});$('lists').querySelector(`[data-th="${j}"]`)?.focus()});

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ZePatch</title>
+<meta name="description" content="ZePatch : schémas de routing pour studio et scène, tie-lines, patchs, Dante et patchlists.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="seg" role="group" aria-label="Étape"><button id="mt">1. Lieu</button><button id="mp">2. Projet</button><button id="ml">3. Patchlists</button></div>
+  <button class="ic" id="un" aria-label="Annuler"></button><button class="ic" id="re" aria-label="Rétablir"></button>
+  <span class="sp"></span><span id="save" role="status"></span>
+  <button id="bl">Strates</button><button id="br">Détails</button><button id="mn">Fichier</button>
+</header>
+<div id="bar"></div>
+<main>
+<aside id="left" aria-label="Affichage"></aside>
+<button id="lo" class="ic" data-do="showleft" title="Afficher le menu" aria-label="Afficher le menu de gauche" hidden></button>
+<div id="stage">
+  <div id="world"><div id="ls"></div><div id="lr"></div><svg class="w" id="sb"></svg><div id="ld"></div><svg class="w" id="sf"></svg></div>
+  <div id="mq" hidden></div><div id="ban" hidden></div><div id="start" hidden></div>
+  <div id="zoom"><button class="ic" id="zi" aria-label="Zoomer"></button><button class="ic" id="zo" aria-label="Dézoomer"></button><button class="ic" id="zf" aria-label="Tout cadrer"></button></div>
+  <div id="toast" role="status" hidden></div><div id="hint" hidden></div>
+</div>
+<div id="lists" hidden></div>
+<aside id="right" aria-label="Liaisons et réglages"><div id="tabs" role="tablist"><button role="tab" id="t0">Liaisons</button><button role="tab" id="t1">Détails</button><button role="tab" id="t2">Règles</button></div><div id="pane"></div></aside>
+</main>
+<div id="trace" hidden></div><div id="drag" hidden></div>
+<dialog id="dlg"></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden>
+
+<script src="js/01-utilitaires.js"></script>
+<script src="js/02-exemple.js"></script>
+<script src="js/03-etat.js"></script>
+<script src="js/04-routeur.js"></script>
+<script src="js/05-dante.js"></script>
+<script src="js/06-ordre.js"></script>
+<script src="js/07-enregistrement.js"></script>
+<script src="js/08-reseau.js"></script>
+<script src="js/09-geometrie.js"></script>
+<script src="js/10-rendu.js"></script>
+<script src="js/11-panneaux.js"></script>
+<script src="js/12-patch-auto.js"></script>
+<script src="js/13-patchlists.js"></script>
+<script src="js/14-vue.js"></script>
+<script src="js/15-formulaires.js"></script>
+<script src="js/16-survol.js"></script>
+<script src="js/17-gestes.js"></script>
+<script src="js/18-boite-ordre.js"></script>
+<script src="js/19-glisser-patchlist.js"></script>
+<script src="js/20-fichier.js"></script>
+<script src="js/21-actions.js"></script>
+<script src="js/22-demarrage.js"></script>
+</body>
+</html>

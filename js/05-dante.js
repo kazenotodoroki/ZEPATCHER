@@ -1,0 +1,28 @@
+'use strict';
+/* ---------- Dante Manager : reprend seul toutes les E/S Dante, on ne fait que router dedans ---------- */
+const MG=()=>S.devs.find(d=>d.mgr),mid=q=>'D'+q,rid=m=>m.slice(1);
+const isDan=x=>{const o=P.get(x);return !!o&&o.p.k==='dante'&&!!MG()},toM=x=>P.get(x).d.mgr?x:mid(x);
+const mShown=()=>!V.mgrOff;
+// les câbles Dante posés à la main (ancien Dante Manager compris) deviennent des routages
+function absorb(B,proj){const at=new Map(S.devs.flatMap(d=>d.ports.map(p=>[p.id,{d,p}]))),old=S.devs.find(d=>!d.mgr&&/dante/i.test(d.name)&&/manag|control/i.test(d.name)&&d.ports.length&&d.ports.every(p=>p.k==='dante')),dan=x=>at.get(x)?.p.k==='dante'&&!at.get(x).d.mgr,isO=x=>!!old&&at.get(x)?.d===old,R=[],into=new Map,from=new Map;
+  const edge=(a,b)=>{if(!dan(a)||!dan(b))return false;if(isO(b)&&!isO(a)){into.set(b,a);return true}if(isO(a)&&!isO(b)){from.set(a,b);return true}if(isO(a)&&isO(b))return true;if(at.get(a).d===at.get(b).d)return false;R.push([a,b]);return true};
+  const oi=B.ties.filter(t=>t.int&&isO(t.a)).map(t=>[t.a,t.b]);B.ties=B.ties.filter(t=>t.int?!isO(t.a):!edge(t.a,t.b));
+  const out=[];for(const c of B.conns){if(!c.route){if(!isO(c.s)&&!isO(c.t))out.push(c);continue}let seg=[],n=0;const cut=()=>{const f=seg.findIndex(g=>g.y==='cord');if(f>=0){const L=n&&seg[0]?seg.slice(f):seg;out.push({...c,id:n?uid():c.id,s:L[0].a,t:L.at(-1).b,route:L})}seg=[];n++};
+    let hit=false;for(const g of c.route){if(g.tie?isO(g.a)||isO(g.b)||dan(g.a)&&dan(g.b)&&at.get(g.a).d!==at.get(g.b).d:edge(g.a,g.b)){if(g.tie)edge(g.a,g.b);hit=true;if(seg.length)cut();else n++}else seg.push(g)}
+    if(!hit)out.push(c);else if(seg.length)cut()}
+  B.conns=out;if(old){const used=new Set(oi.flat()),I=old.ports.filter(p=>p.d==='in'),O=old.ports.filter(p=>p.d==='out');I.forEach((p,i)=>{const o=O[i];if(o&&!used.has(p.id)&&!used.has(o.id))oi.push([p.id,o.id])});for(const [a,b] of oi)if(into.has(a)&&from.has(b))R.push([into.get(a),from.get(b)])}
+  const taken=new Set(B.ties.filter(t=>t.int).map(t=>t.b));for(const [a,b] of R)if(!taken.has(mid(b))){taken.add(mid(b));B.ties.push({id:uid(),n:0,a:mid(a),b:mid(b),int:1,...(proj?{proj}:{})})}return old}
+function syncMgr(){S.ties=S.ties.filter(t=>!t.auto);const D=S.devs.filter(d=>!d.mgr&&d.ports.some(p=>p.k==='dante'));let old=null;
+  if(D.length){const B={ties:S.ties,conns:S.conns};old=absorb(B,S.cur||undefined);S.ties=B.ties;S.conns=B.conns;for(const p of S.projs||[])if(p.store){const b={ties:p.store.ties||[],conns:p.store.conns||[]};absorb(b,p.id);p.store.ties=b.ties;p.store.conns=b.conns}}
+  let M=MG();if(old){const q=rm(old.room)||SAT;M||=(S.devs.push({id:old.id+'m',name:old.name,type:'gear',mgr:1,cols:0,x:old.x+q.x,y:old.y+q.y,color:0,room:'',ports:[]}),MG());S.devs=S.devs.filter(d=>d!==old);if(S.rib)S.rib=S.rib.map(c=>c.map(x=>x===old.id?M.id:x))}
+  const L=D.filter(d=>d!==old);if(L.length<2&&!S.ties.some(t=>t.int&&M&&M.ports.some(p=>p.id===t.a))){if(M)S.devs=S.devs.filter(d=>d!==M);return}
+  if(!M){M={id:uid(),name:'DANTE MANAGER',type:'gear',mgr:1,cols:0,x:0,y:0,color:0,room:'',ports:[]};S.devs.push(M);const Z=S.sites.length&&S.rooms.length;if(Z){P||index();try{settle(M)}catch(e){}}}
+  const same=n=>L.filter(d=>d.name===n).length>1;M.ports=L.flatMap(d=>d.ports.filter(p=>p.k==='dante'&&!p.off).map(p=>({id:mid(p.id),n:(same(d.name)&&d.room?rm(d.room).name+' ':'')+d.name+' '+lab({p,d}),d:p.d==='out'?'in':p.d==='in'?'out':'io',k:'dante',b:(same(d.name)&&d.room?rm(d.room).name+' ':'')+d.name})));
+  const has=new Set(M.ports.map(p=>p.id));S.ties=S.ties.filter(t=>!(t.int&&t.a[0]==='D'&&t.b[0]==='D'&&!(has.has(t.a)&&has.has(t.b))&&!S.devs.some(d=>!d.mgr&&d.ports.some(p=>p.id===t.a))));
+  const seenA=new Set;for(const t of [...S.ties])if(t.int&&has.has(t.a)&&has.has(t.b)){if(!seenA.has(t.a)){seenA.add(t.a);S.ties.push({id:'A'+t.a,n:0,auto:1,a:rid(t.a),b:t.a})}S.ties.push({id:'A'+t.b,n:0,auto:1,a:t.b,b:rid(t.b)})}}
+function heal(){syncMgr();const own=new Map(S.devs.flatMap(d=>d.ports.map(p=>[p.id,d])));S.ties=S.ties.filter(t=>!t.int||own.has(t.a)&&own.get(t.a)===own.get(t.b));S.groups||=[];S.groups=S.groups.filter(g=>S.devs.some(d=>d.grp===g.id)||S.projs?.some(p=>p.store?.devs.some(d=>d.grp===g.id)));index();for(const t of S.ties){const a=P.get(t.a),b=P.get(t.b);if(!b.bay&&gside(b)==='r'&&(a.bay||gside(a)==='l')||!a.bay&&gside(a)==='l'&&b.bay)[t.a,t.b]=[t.b,t.a]}index();S.conns=S.conns.filter(c=>P.has(c.s)&&P.has(c.t));const T=new Map(S.ties.map(t=>[t.id,t]));let ch=0;
+  const good=c=>c.route&&c.route.every(g=>P.has(g.a)&&P.has(g.b)&&(g.y==='tie'?T.has(g.tie)&&[T.get(g.tie).a,T.get(g.tie).b].sort().join()===[g.a,g.b].sort().join():canCord(g.a)&&canCord(g.b)&&(g.m||S.rules.loose||virt(P.get(g.a).p.k)||!P.get(g.a).room||!P.get(g.b).room||P.get(g.a).room===P.get(g.b).room)));
+  const bad=S.conns.filter(c=>!good(c));const was=new Map(bad.map(c=>[c,c.route]));bad.forEach(c=>c.route=null);
+  for(const c of bad){const r=route(c.s,new Map([[c.t,0]]),used(S.conns.filter(x=>x!==c)));if(r){c.route=r.r;ch++}else if(was.get(c)){const g=was.get(c),k=g.findIndex(x=>x.y==='tie'&&!T.has(x.tie));if(k>0&&P.has(g[k-1].b)&&good({route:g.slice(0,k)})){c.route=g.slice(0,k);c.t=g[k-1].b;ch++;USED=used(S.conns)}}}
+  index();for(const c of S.conns){if(!c.route||!P.get(c.t).bay)continue;const w=walk(c.t,c.route.at(-1)?.tie);if(w.segs.length&&(isIn(P.get(w.end))||P.get(w.end).bay)&&!w.segs.some(g=>USED.has(g.b))){c.route.push(...w.segs);c.t=w.end;index()}else{const o=USED.get(w.end);if(o&&o!==c&&o.s===w.end&&o.route&&P.get(w.end).bay&&!w.segs.slice(0,-1).some(g=>USED.has(g.b))){c.route.push(...w.segs,...o.route);c.t=o.t;S.conns=S.conns.filter(x=>x!==o);index()}}}
+  return ch}
