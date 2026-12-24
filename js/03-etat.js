@@ -6,7 +6,11 @@ let undo=[],redo=[],mode='tie',tab=0,sel=null,fol=null,arm=null,view={x:0,y:0,k:
 function index(){P=new Map;TA=new Map;BR=new Map([['',[]],...S.rooms.map(r=>[r.id,[]])]);
   const INT=new Set(S.ties.filter(t=>t.int).flatMap(t=>[t.a,t.b]));S.devs.forEach((d,di)=>d.ports.forEach((p,i)=>{const o={p,d,i,di,pt:d.type==='bay',bay:d.type==='bay'||INT.has(p.id),room:d.room};P.set(p.id,o);BR.get(d.room)?.push(p.id)}));
   S.ties=S.ties.filter(t=>P.has(t.a)&&P.has(t.b)&&!P.get(t.a).p.off&&!P.get(t.b).p.off);for(const t of S.ties)for(const e of [t.a,t.b])TA.has(e)?TA.get(e).push(t):TA.set(e,[t]);
-  TO=new Set(S.ties.map(t=>t.a));TI=new Set(S.ties.map(t=>t.b));USED=used(S.conns)}
+  TO=new Set(S.ties.map(t=>t.a));TI=new Set(S.ties.map(t=>t.b));USED=used(S.conns);ALSO=new Map;for(const c of S.conns)for(const x of new Set([c.s,c.t,...(c.route||[]).flatMap(g=>[g.a,g.b])]))ALSO.has(x)?ALSO.get(x).push(c):ALSO.set(x,[c])}
+let ALSO=new Map;                                      // toutes les liaisons qui passent par un connecteur
+// multicast : une sortie autorisée à alimenter plusieurs entrées
+const mcAble=o=>!!o&&!o.pt&&!o.d.mgr&&!o.p.off&&o.p.d!=='in'&&o.p.k!=='rj45',mcOk=id=>{const o=P.get(id);return !!o?.p.mc&&mcAble(o)};
+const oldOf=(cs,s,at)=>{const L=cs.filter(c=>c.s===s);return mcOk(s)||L.length>1?at&&at!==s?L.find(c=>c.t===at):undefined:L[0]};
 let TO,TI;                                            // points dont la sortie / l'entrée porte une tie-line
 const gside=o=>o.p.d==='in'||o.p.d==='io'&&o.d.ports.filter(p=>p.d==='io').length>4?'l':'r';
 const taken=(id,side)=>{const o=P.get(id);return !!o.p.off||(o.bay?(side==='l'?TI:TO).has(id):TA.has(id))};
