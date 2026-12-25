@@ -17,6 +17,7 @@ Schémas de routing pour studio et scène : lieux, tie-lines, patchs, Dante et p
 - Patch interne dans les deux sens : entrée vers sortie, ou sortie renvoyée dans une entrée du même appareil. Le signal suit le geste.
 - Plein écran sans les barres (bouton ou touche F), séries de connecteurs et strates repliables.
 - Multicast : une sortie autorisée (Dante, soft patch, USB, analogique) alimente plusieurs entrées.
+- Check lines : choisir la console, et les lignes des éléments qui n’y arrivent pas (ou n’en viennent pas) passent en rouge, avec la raison.
 - Copie d'appareils et modèles personnels (batterie, guitare, etc.).
 - Niveaux de signal distincts : micro, ligne, casque, reamp, haut-parleur, plus USB, soft patch, Dante, RJ45 et MIDI.
 - Le Dante Manager reprend seul toutes les E/S Dante ; on peut l'afficher ou le masquer.
